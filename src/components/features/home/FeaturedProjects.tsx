@@ -1,104 +1,102 @@
-"use client"
+"use client";
 
-import { useEffect } from "react"
-import Link from "next/link"
-import { motion } from "framer-motion"
-import { ArrowRight, AlertCircle, RefreshCw } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { ProjectCard } from "@/components/features/projects/ProjectCard"
-import { useProjectStore } from "@/stores/projectStore"
-import { Skeleton } from "@/components/ui/skeleton"
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, AlertCircle, RefreshCw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { GitHubRepoCard } from "@/components/features/projects/GitHubRepoCard";
+import { fetchGitHubRepos, selectFeatured, type GitHubRepo } from "@/lib/github";
+
+// If you want to pin specific repos as the top three, list their names here.
+// Any name that isn't found is silently skipped; empties get filled by stars/recency.
+const PINNED: string[] = [];
 
 export function FeaturedProjects() {
-    const { projects, isLoading, error, fetchProjects } = useProjectStore()
+  const [repos, setRepos] = useState<GitHubRepo[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-    useEffect(() => {
-        if (projects.length === 0) {
-            fetchProjects()
-        }
-    }, [projects.length, fetchProjects])
+  async function load() {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const data = await fetchGitHubRepos();
+      setRepos(data);
+    } catch {
+      setError("Could not reach GitHub right now.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
-    // Show top 3 projects
-    const featuredProjects = projects.slice(0, 3)
+  useEffect(() => {
+    load();
+  }, []);
 
-    return (
-        <section className="py-24 bg-background">
-            <div className="container px-4 md:px-6">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-12">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                    >
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-2">
-                            Featured Projects
-                        </h2>
-                        <p className="text-xl text-muted-foreground max-w-2xl">
-                            A selection of my recent work showcasing full-stack development and system design.
-                        </p>
-                    </motion.div>
+  const featured = selectFeatured(repos, PINNED, 3);
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                    >
-                        <Button variant="outline" size="lg" asChild className="gap-2">
-                            <Link href="/projects">
-                                View All Projects
-                                <ArrowRight className="h-4 w-4" />
-                            </Link>
-                        </Button>
-                    </motion.div>
-                </div>
-
-                {isLoading ? (
-                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                        {[...Array(3)].map((_, i) => (
-                            <div key={i} className="space-y-4">
-                                <Skeleton className="h-48 w-full rounded-xl" />
-                                <Skeleton className="h-6 w-3/4" />
-                                <Skeleton className="h-4 w-full" />
-                                <Skeleton className="h-4 w-2/3" />
-                            </div>
-                        ))}
-                    </div>
-                ) : featuredProjects.length > 0 ? (
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-                    >
-                        {featuredProjects.map((project) => (
-                            <ProjectCard key={project.id} project={project} />
-                        ))}
-                    </motion.div>
-                ) : !error ? (
-                    <div className="text-center py-12 text-muted-foreground">
-                        <p>No projects yet. Check back soon!</p>
-                    </div>
-                ) : null}
-
-                {/* Error State */}
-                {error && !isLoading && (
-                    <div className="flex flex-col items-center justify-center py-12 text-center">
-                        <AlertCircle className="h-12 w-12 text-destructive/60 mb-4" />
-                        <p className="text-muted-foreground mb-4">Failed to load projects. Please try again.</p>
-                        <Button
-                            variant="outline"
-                            onClick={() => fetchProjects()}
-                            className="gap-2"
-                        >
-                            <RefreshCw className="h-4 w-4" />
-                            Retry
-                        </Button>
-                    </div>
-                )}
+  return (
+    <section
+      id="projects"
+      className="relative border-t border-border/60"
+    >
+      <div className="container mx-auto max-w-6xl px-4 py-24 md:py-32 lg:px-8">
+        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="label-mono">03 — Selected work</span>
+              <span className="h-px flex-1 max-w-[80px] bg-border" />
             </div>
-        </section>
-    )
+            <h2 className="mt-6 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
+              Recent projects.
+            </h2>
+            <p className="mt-4 max-w-xl text-muted-foreground">
+              Pulled live from GitHub — the full set is on the projects page.
+            </p>
+          </div>
+
+          <Button variant="outline" size="lg" asChild className="group self-start rounded-full">
+            <Link href="/projects">
+              All projects
+              <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </Button>
+        </div>
+
+        {isLoading ? (
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-56 w-full rounded-lg" />
+            ))}
+          </div>
+        ) : error ? (
+          <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border py-16 text-center">
+            <AlertCircle className="mb-3 h-8 w-8 text-muted-foreground" />
+            <p className="mb-5 text-muted-foreground">{error}</p>
+            <Button variant="outline" onClick={load} className="gap-2 rounded-full">
+              <RefreshCw className="h-4 w-4" /> Retry
+            </Button>
+          </div>
+        ) : featured.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-border py-16 text-center text-muted-foreground">
+            No public repositories yet.
+          </div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 1, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.4 }}
+            className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {featured.map((repo, i) => (
+              <GitHubRepoCard key={repo.id} repo={repo} index={i} />
+            ))}
+          </motion.div>
+        )}
+      </div>
+    </section>
+  );
 }

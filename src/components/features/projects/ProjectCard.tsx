@@ -56,7 +56,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                         )}
                         {(project.image_url || project.case_study?.imageUrl) && (
                             <Image
-                                src={project.image_url || project.case_study?.imageUrl}
+                                src={(project.image_url || project.case_study?.imageUrl) as string}
                                 alt={project.name}
                                 fill
                                 className="object-cover transition-transform duration-500 hover:scale-105"
