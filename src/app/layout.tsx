@@ -1,45 +1,59 @@
-
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/toaster";
+import { siteConfig } from "@/lib/site-config";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Omotoye Odewole | Senior Fullstack Vibecoder",
-    template: "%s | Omotoye Odewole",
+    default: `${siteConfig.name} — ${siteConfig.role}`,
+    template: `%s — ${siteConfig.name}`,
   },
-  description: "Senior Fullstack Vibecoder with extensive experience building scalable, high-performance web applications and leading engineering teams.",
-  keywords: ["Fullstack Developer", "Vibecoder", "React", "Next.js", "TypeScript", "Software Architect", "Engineering Lead"],
-  authors: [{ name: "Omotoye Odewole" }],
-  creator: "Omotoye Odewole",
+  description: siteConfig.description,
+  keywords: [...siteConfig.keywords],
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://omotoye.dev",
-    title: "Omotoye Odewole | Senior Fullstack Vibecoder",
-    description: "Senior Fullstack Vibecoder with extensive experience building scalable, high-performance web applications.",
-    siteName: "Omotoye Odewole Portfolio",
+    url: siteConfig.url,
+    title: `${siteConfig.name} — ${siteConfig.role}`,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Omotoye Odewole - Senior Fullstack Vibecoder",
+        alt: `${siteConfig.name} — ${siteConfig.role}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Omotoye Odewole | Senior Fullstack Vibecoder",
-    description: "Senior Fullstack Vibecoder with extensive experience.",
-    creator: "@omotoye",
+    title: `${siteConfig.name} — ${siteConfig.role}`,
+    description: siteConfig.description,
     images: ["/og-image.png"],
   },
   robots: {
@@ -48,9 +62,9 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };
@@ -58,15 +72,11 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Omotoye Odewole",
-  url: "https://omotoye.dev",
-  jobTitle: "Senior Fullstack Vibecoder",
-  sameAs: [
-    "https://github.com/omotoye-odewole",
-    "https://linkedin.com/in/omotoye-odewole",
-    "https://twitter.com/omotoye"
-  ]
-}
+  name: siteConfig.name,
+  url: siteConfig.url,
+  jobTitle: siteConfig.role,
+  sameAs: [siteConfig.social.github, siteConfig.social.linkedin].filter(Boolean),
+};
 
 export default function RootLayout({
   children,
@@ -75,7 +85,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background text-foreground`}>
+      <body
+        className={`${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} font-sans antialiased bg-background text-foreground`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

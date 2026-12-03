@@ -1,75 +1,61 @@
+"use client";
 
-"use client"
-
-import { motion } from "framer-motion"
-import { Badge } from "@/components/ui/badge"
-
-const skills = [
-    "React", "Next.js", "TypeScript", "Node.js", "Python",
-    "AWS", "Docker", "Kubernetes", "PostgreSQL", "GraphQL",
-    "System Design", "Microservices", "CI/CD", "Agile Leadership"
-]
+import { motion } from "framer-motion";
+import { siteConfig } from "@/lib/site-config";
 
 export function About() {
-    return (
-        <section id="about" className="py-24 bg-muted/30">
-            <div className="container px-4 md:px-6">
-                <div className="grid gap-12 lg:grid-cols-2 items-center">
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                    >
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-6">
-                            About Me
-                        </h2>
-                        <div className="space-y-4 text-lg text-muted-foreground">
-                            <p>
-                                With over two decades of experience in the software industry, I've witnessed the evolution of the web from static HTML pages to complex, AI-driven applications. My journey has been defined by a relentless curiosity and a drive to build systems that matter.
-                            </p>
-                            <p>
-                                I specialize in architecting scalable full-stack solutions, leading engineering teams, and bridging the gap between technical complexity and business value. Whether it's optimizing high-traffic databases or designing intuitive user interfaces, I bring a holistic approach to every project.
-                            </p>
-                            <p>
-                                When I'm not coding, I'm mentoring the next generation of developers, contributing to open source, or exploring the latest advancements in artificial intelligence.
-                            </p>
-                        </div>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="bg-card border border-border/40 rounded-2xl p-8 shadow-sm"
-                    >
-                        <h3 className="text-xl font-bold mb-6">Technical Expertise</h3>
-                        <div className="flex flex-wrap gap-2">
-                            {skills.map((skill, index) => (
-                                <Badge
-                                    key={skill}
-                                    variant="secondary"
-                                    className="text-base py-1 px-3 hover:bg-primary/20 transition-colors"
-                                >
-                                    {skill}
-                                </Badge>
-                            ))}
-                        </div>
-
-                        <div className="mt-8 pt-8 border-t border-border/40 grid grid-cols-2 gap-4 text-center">
-                            <div>
-                                <div className="text-4xl font-bold text-primary">20+</div>
-                                <div className="text-sm text-muted-foreground mt-1">Years Experience</div>
-                            </div>
-                            <div>
-                                <div className="text-4xl font-bold text-primary">50+</div>
-                                <div className="text-sm text-muted-foreground mt-1">Projects Delivered</div>
-                            </div>
-                        </div>
-                    </motion.div>
-                </div>
+  return (
+    <section id="about" className="relative border-t border-border/60">
+      <div className="container mx-auto max-w-6xl px-4 py-24 md:py-32 lg:px-8">
+        <div className="grid gap-16 md:grid-cols-12">
+          {/* Label column */}
+          <motion.div
+            initial={{ opacity: 1, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.4 }}
+            className="md:col-span-4"
+          >
+            <div className="flex items-center gap-3">
+              <span className="label-mono">02 — About</span>
+              <span className="h-px flex-1 max-w-[80px] bg-border" />
             </div>
-        </section>
-    )
+            <h2 className="mt-6 font-display text-4xl leading-[1.05] tracking-tight md:text-5xl">
+              A little about me.
+            </h2>
+          </motion.div>
+
+          {/* Body column */}
+          <motion.div
+            initial={{ opacity: 1, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="md:col-span-8"
+          >
+            <div className="space-y-5 text-lg text-foreground/90 md:text-xl text-balance">
+              {siteConfig.bio.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+
+            {/* Stack */}
+            <div className="mt-12">
+              <div className="label-mono mb-4">Stack I reach for</div>
+              <ul className="flex flex-wrap gap-x-2 gap-y-2">
+                {siteConfig.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="rounded-full border border-border bg-background/60 px-3 py-1 font-mono text-xs text-foreground/80 transition-colors hover:border-primary/60 hover:text-foreground"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
 }

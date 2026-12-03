@@ -26,8 +26,8 @@ export const useAuthStore = create<AuthState>((set) => ({
 
             if (error) throw error;
             set({ session: data.session });
-        } catch (error: any) {
-            set({ error: error.message });
+        } catch (error: unknown) {
+            set({ error: error instanceof Error ? error.message : "Unknown error" });
         } finally {
             set({ isLoading: false });
         }
@@ -39,8 +39,8 @@ export const useAuthStore = create<AuthState>((set) => ({
             const { error } = await supabase.auth.signOut();
             if (error) throw error;
             set({ session: null });
-        } catch (error: any) {
-            set({ error: error.message });
+        } catch (error: unknown) {
+            set({ error: error instanceof Error ? error.message : "Unknown error" });
         } finally {
             set({ isLoading: false });
         }
@@ -56,8 +56,8 @@ export const useAuthStore = create<AuthState>((set) => ({
             supabase.auth.onAuthStateChange((_event, session) => {
                 set({ session });
             });
-        } catch (error: any) {
-            set({ error: error.message });
+        } catch (error: unknown) {
+            set({ error: error instanceof Error ? error.message : "Unknown error" });
         } finally {
             set({ isLoading: false });
         }
