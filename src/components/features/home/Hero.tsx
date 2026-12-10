@@ -5,12 +5,15 @@ import { motion } from "framer-motion";
 import { ArrowRight, FileDown, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
+import { HeroArt } from "./HeroArt";
 
 export function Hero({ activity }: { activity?: React.ReactNode }) {
   const year = new Date().getFullYear();
 
   return (
     <section className="relative overflow-hidden">
+      <HeroArt />
+
       {/* Grid backdrop */}
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" aria-hidden />
 
