@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/toaster";
+import { CommandPalette } from "@/components/command-palette";
 import { siteConfig } from "@/lib/site-config";
 
 const inter = Inter({
@@ -103,6 +104,7 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
+          <CommandPalette />
           <Toaster />
         </ThemeProvider>
       </body>
