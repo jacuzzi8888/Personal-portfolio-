@@ -26,6 +26,7 @@ import {
 import { useAuthStore } from "@/stores/authStore";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { siteConfig } from "@/lib/site-config";
+import { CommandPaletteHint } from "@/components/command-palette";
 
 const navItems = [
   { name: "Work", href: "/projects" },
@@ -106,6 +107,7 @@ export function Header() {
           </ul>
 
           <div className="ml-4 flex items-center gap-1 border-l border-border/60 pl-4">
+            <CommandPaletteHint />
             {siteConfig.social.github && (
               <Button variant="ghost" size="icon" asChild className="h-8 w-8">
                 <a

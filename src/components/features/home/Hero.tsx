@@ -6,7 +6,7 @@ import { ArrowRight, FileDown, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
 
-export function Hero() {
+export function Hero({ activity }: { activity?: React.ReactNode }) {
   const year = new Date().getFullYear();
 
   return (
@@ -108,6 +108,8 @@ export function Hero() {
             </a>
           )}
         </motion.div>
+
+        {activity && <div className="mt-8">{activity}</div>}
       </div>
     </section>
   );
