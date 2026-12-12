@@ -89,8 +89,11 @@ export function HeroArt() {
         <div className="absolute inset-0 bg-background/45 md:bg-transparent md:bg-[linear-gradient(to_right,var(--background)_0%,color-mix(in_oklch,var(--background)_78%,transparent)_38%,transparent_72%)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/10 via-transparent to-background" />
 
-        {/* Leonardo drawings, tinted amber in dark mode and inked in light mode */}
-        <div className="absolute right-[-32%] top-1/2 h-[92%] aspect-[949/1300] -translate-y-1/2 sm:right-[-14%] md:right-[-9%] md:h-[104%]">
+        {/* Leonardo drawings, tinted amber in dark mode and inked in light mode.
+            Below md the drawing is pinned near the top and kept short, so it sits
+            behind the headline and ends above the GitHub activity row instead of
+            running underneath it. From md up it is centred and full height. */}
+        <div className="absolute right-[-20%] top-16 h-[34rem] aspect-[949/1300] translate-y-0 sm:right-[-14%] md:right-[-9%] md:top-1/2 md:h-[104%] md:-translate-y-1/2">
           <Image
             src="/art/vitruvian.jpg"
             alt=""
